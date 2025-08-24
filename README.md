@@ -61,6 +61,7 @@ slave-trades/
 ├── datasets/                                   # Datasets used on the project
 ├── plots/                                      # Folder for generated plots
 └── README.md                                   # Project Docummentation
+```
 
 ### Key Visualizations
 - **Arrivals by Year:** Trans-Atlantic vs. Intra-American line plots (ticks every 25 years).
