@@ -392,8 +392,12 @@ for (cat in names(var_categories)) {
   missing_table$Category[missing_table$Variable %in% var_categories[[cat]]] <- cat
 }
 
+# Filter out rows with NA category before plotting
+missing_table_plot <- missing_table %>%
+  filter(!is.na(Category))
+
 # Plot with categories
-ggplot(missing_table, aes(x = Variable_Label, y = Missing_Percent, fill = Category)) +
+ggplot(missing_table_plot, aes(x = Variable_Label, y = Missing_Percent, fill = Category)) +
   geom_bar(stat = "identity") +
   coord_flip() +
   labs(title = "Missing Values by Variable",
@@ -1596,6 +1600,96 @@ ggplot(summarised_data, aes(x = total_disembarked, y = reorder(voyage_itinerary_
     panel.background = element_rect(fill = "white", color = NA),
     plot.background = element_rect(fill = "white", color = NA),
     legend.position = "none" # Remove the legend as requested previously
+  )
+
+#### Counting the number of ships by natio
+
+##### All #####
+
+# 1. Filter out invalid nationality values
+# 2. Group by transatlantic and nationality, then count the number of occurrences
+# 3. Ungroup, then re-group by transatlantic to calculate the percentage for each nationality
+voyage_nationality_counts <- data %>%
+  filter(voyage_ship__imputed_nationality__name != "0") %>%
+  group_by(transatlantic, voyage_ship__imputed_nationality__name) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  group_by(transatlantic) %>%
+  mutate(percentage = n / sum(n)) %>%
+  ungroup()
+
+# 2. Create the horizontal bar plot with percentage labels and colors
+ggplot(voyage_nationality_counts, aes(x = percentage, y = reorder(voyage_ship__imputed_nationality__name, percentage), fill = as.factor(transatlantic))) +
+  geom_bar(stat = "identity") +
+  # Add the percentage labels on the bars
+  geom_text(aes(label = scales::percent(percentage, accuracy = 0.1)), hjust = -0.1, size = 3) +
+  
+  # Set the fill colors manually
+  scale_fill_manual(values = c("0" = "#F8766D", "1" = "#619CFF")) +
+  
+  # Create a separate panel for each type of journey
+  facet_wrap(~ transatlantic,
+             labeller = as_labeller(c('0' = "Intra-American Voyages", '1' = "Trans-Atlantic Voyages"))) +
+  
+  # Add clear and descriptive labels
+  labs(
+    title = "Voyage Nationality by Type of Journey",
+    x = "Percentage of Voyages",
+    y = "Nationality"
+  ) +
+  
+  # Apply a clean theme, adjust text for better readability, and remove the legend
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    strip.text = element_text(face = "bold"),
+    axis.text.y = element_text(size = 9),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor.y = element_blank(),
+    legend.position = "none" # This line removes the legend
+  )
+
+##### Sample #####
+
+# 1. Filter out invalid nationality values
+# 2. Group by transatlantic and nationality, then count the number of occurrences
+# 3. Ungroup, then re-group by transatlantic to calculate the percentage for each nationality
+voyage_nationality_counts <- data_sample %>%
+  filter(voyage_ship__imputed_nationality__name != "0") %>%
+  group_by(transatlantic, voyage_ship__imputed_nationality__name) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  group_by(transatlantic) %>%
+  mutate(percentage = n / sum(n)) %>%
+  ungroup()
+
+# 2. Create the horizontal bar plot with percentage labels and colors
+ggplot(voyage_nationality_counts, aes(x = percentage, y = reorder(voyage_ship__imputed_nationality__name, percentage), fill = as.factor(transatlantic))) +
+  geom_bar(stat = "identity") +
+  # Add the percentage labels on the bars
+  geom_text(aes(label = scales::percent(percentage, accuracy = 0.1)), hjust = -0.1, size = 3) +
+  
+  # Set the fill colors manually
+  scale_fill_manual(values = c("0" = "#F8766D", "1" = "#619CFF")) +
+  
+  # Create a separate panel for each type of journey
+  facet_wrap(~ transatlantic,
+             labeller = as_labeller(c('0' = "Intra-American Voyages", '1' = "Trans-Atlantic Voyages"))) +
+  
+  # Add clear and descriptive labels
+  labs(
+    title = "Voyage Nationality by Type of Journey",
+    x = "Percentage of Voyages",
+    y = "Nationality"
+  ) +
+  
+  # Apply a clean theme, adjust text for better readability, and remove the legend
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    strip.text = element_text(face = "bold"),
+    axis.text.y = element_text(size = 9),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor.y = element_blank(),
+    legend.position = "none" # This line removes the legend
   )
 
 #### Creating plots by port of disembarkation (Sample) ####

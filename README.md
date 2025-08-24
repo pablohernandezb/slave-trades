@@ -1,6 +1,6 @@
 # Trans-Atlantic & Intra-American Slave Voyages Analysis in the Southern Caribbean
 
-This repository is a research project designed to explore and analyze the history of the slave trade in the Souther Caribbean using the Trans-Atlantic Slave Voyages dataset. The project combines exploratory data analysis, data visualization, and descriptive statistics to understand patterns of trade, ports of embarkation and disembarkation, enslaved populations, and voyage outcomes. This analysis serves as basis for an anthropologic analysis on how slave trades happened in this region and analyze trends from the 1500s to 1800s.
+This repository is a research project designed to explore and analyze the history of the slave trade in the Souther Caribbean using the Trans-Atlantic Slave Voyages dataset. The project combines exploratory data analysis, data visualization, and descriptive statistics to understand patterns of trade, ports of embarkation and disembarkation, enslaved populations, and voyage outcomes. This analysis serves as basis for an anthropologic analysis on how slave trades happened in this region and analyze trends from the 1500s to the 1800s.
 
 ## Research & Learning Objectives
 
@@ -41,6 +41,17 @@ The dataset comes from the Trans-Atlantic Slave Voyages Database, one of the mos
 - Filtering voyages by sample ports of disembarkation.
 - Subsets for regional or port-specific analysis.
 
+### Data Description
+
+The dataset contains detailed records of **74,117 slave voyages** in the Southern Caribbean and surrounding regions, spanning from the 1500s to the 1800s. Each voyage entry includes information on ports of embarkation and disembarkation, dates, ship and crew details, numbers and demographics of enslaved people, voyage outcomes, and source documentation.
+
+  - **Intra-American Voyages:** 37,777  
+    Voyages that occurred within the Americas, often between Caribbean islands or between mainland ports and islands.
+  - **Trans-Atlantic Voyages:** 36,340  
+    Voyages that crossed the Atlantic Ocean, typically from West and East Africa to the Americas.
+
+This rich dataset enables comparative analysis of intra-American and trans-Atlantic slave trades, investigation of missing data patterns, and exploration of historical trends in the movement and fate of enslaved populations.
+
 ## Project Structure
 
 ```
@@ -51,13 +62,27 @@ slave-trades/
 ├── plots/                                      # Folder for generated plots
 └── README.md                                   # Project Docummentation
 
-## Results
-
 ### Key Visualizations
 - **Arrivals by Year:** Trans-Atlantic vs. Intra-American line plots (ticks every 25 years).
 - **Disembarkations by Region:** Total enslaved disembarked, colored by broad region.
 - **Disembarkations by Place:** Principal places of purchase, labeled totals.
 - **Missing Values Report:** Category-colored bar chart of missingness across variables.
+
+### Preliminary Results
+
+The plots shown here from the preliminary analysis of the dataset are from the sample corresponding from the Southern Caribbean ports which includes 40 ports, and 4,502 voyages, 2794 transatlantic and 1708 intraamerican.
+
+- **Missing values by variables**
+  ![Missing values by variables](plots/plot_missing_values_by_variable.png)  
+
+- **Arrivals by Voyage Type**
+  ![Arrivals by Voyage Type](plots/plot_arrivals_per_year_by_transatlantic.png)
+
+- **Slaves Arrivals by Region of Disembarkation**  
+  ![Slaves Arrivals by Region of Disembarkation](plots/plot_slave_arrivals_by_region.png) 
+
+- **Flag Vessel by Voyage Type**  
+  ![Flag Vessel by Voyage Type](plots/plot_flag_vessel_by_voyage_type.png) 
 
 ## R Setup & Dependencies
 
